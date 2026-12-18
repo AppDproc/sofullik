@@ -1,0 +1,161 @@
+
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Փոքրիկ այբուբենասեր | Հայոց այբուբեն</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <div class="logo">🌈 Փոքրիկ այբուբենասեր</div>
+    <nav>
+        <a href="#home">Գլխավոր</a>
+        <a href="#alphabet">Այբուբեն</a>
+        <a href="#learn">Սովորենք</a>
+        <a href="#games">Խաղեր</a>
+        <a href="#quiz">Թեստ</a>
+    </nav>
+</header>
+
+<section class="hero" id="home">
+    <div class="hero-text">
+        <span class="welcome">Բարի գալուստ փոքրիկ բարեկամ</span>
+        <h1>Սովորենք <span>հայերեն</span> տառերը</h1>
+        <p>
+            Հայոց այբուբենը հրաշալի աշխարհ է։
+            Եկ միասին սովորենք տառերը, բացահայտենք
+            նոր բառեր և խաղանք հետաքրքիր խաղեր։
+        </p>
+        <a href="#alphabet" class="main-btn">Սկսե՛նք սովորել ✨</a>
+    </div>
+
+    <div class="hero-art">
+        <div class="big-letter">Ա</div>
+        <div class="floating f1">Բ</div>
+        <div class="floating f2">Գ</div>
+        <div class="floating f3">Դ</div>
+        <div class="hero-star">★</div>
+    </div>
+</section>
+
+<!-- ԱՅԲՈՒԲԵՆ -->
+
+<section class="section" id="alphabet">
+    <h2>🔤 Հայոց այբուբեն</h2>
+    <p class="subtitle">
+        Սեղմի՛ր ցանկացած տառի վրա և տես դրա 6 բառերը։
+    </p>
+
+    <div class="alphabet-grid" id="alphabetGrid"></div>
+
+    <div id="letterWords" class="letter-words">
+        <div class="selected-letter">Ա</div>
+        <h3>Ընտրի՛ր որևէ տառ</h3>
+        <p>Տառի վրա սեղմելիս այստեղ կհայտնվեն բառերը։</p>
+    </div>
+</section>
+
+<!-- ՍՈՎՈՐԵՆՔ -->
+
+<section class="section learn-section" id="learn">
+    <h2>📖 Սովորենք տառերը</h2>
+    <p class="subtitle">Սովորի՛ր տառերը և լսի՛ր դրանց արտասանությունը։</p>
+
+    <div class="learn-card">
+        <div class="learn-letter" id="learnLetter">Ա</div>
+        <h3 id="learnWord">Ա տառով սկսվող բառեր</h3>
+        <div id="learnDescription" class="learn-words">
+            Արջ • Աղվես • Անտառ
+        </div>
+
+        <button onclick="speakLetter()" class="sound-btn">
+            🔊 Լսել բառերը
+        </button>
+
+        <div class="learn-buttons">
+            <button onclick="previousLetter()">⬅ Նախորդ</button>
+            <button onclick="nextLetter()">Հաջորդ ➡</button>
+        </div>
+    </div>
+</section>
+
+<!-- ԽԱՂԵՐ -->
+
+<section class="section games-section" id="games">
+    <h2>🎮 Խաղերի աշխարհ</h2>
+    <p class="subtitle">Սովորի՛ր և խաղա՛։</p>
+
+    <div class="games-grid">
+
+        <div class="game-card">
+            <div class="game-icon">🔎</div>
+            <h3>Գտի՛ր տառը</h3>
+            <p>Գտի՛ր հարցում նշված տառը։</p>
+            <button onclick="startLetterGame()">Խաղալ</button>
+            <div id="letterGame" class="game-area"></div>
+        </div>
+
+        <div class="game-card">
+            <div class="game-icon">🧠</div>
+            <h3>Հիշողության խաղ</h3>
+            <p>Գտի՛ր համապատասխան տառերն ու բառերը։</p>
+            <button onclick="startMemoryGame()">Խաղալ</button>
+            <div id="memoryGame"></div>
+        </div>
+
+        <div class="game-card">
+            <div class="game-icon">🔤</div>
+            <h3>Գուշակի՛ր բառը</h3>
+            <p>Գտի՛ր, թե որ բառն է սկսվում նշված տառով։</p>
+            <button onclick="startWordGame()">Խաղալ</button>
+            <div id="wordGame" class="game-area"></div>
+        </div>
+
+    </div>
+</section>
+
+<!-- ԹԵՍՏ -->
+
+<section class="section quiz-section" id="quiz">
+    <h2>🏆 Փոքրիկ գիտելիքի ստուգում</h2>
+    <p class="subtitle">Պատասխանի՛ր 10 հարցի և հավաքի՛ր միավորներ։</p>
+
+    <div class="quiz-box">
+        <div class="quiz-score">
+            Միավորներ՝ <span id="score">0</span>
+        </div>
+
+        <div id="quizQuestion" class="quiz-question">
+            Պատրա՞ստ ես ստուգել գիտելիքներդ։
+        </div>
+
+        <div id="quizAnswers" class="quiz-answers"></div>
+
+        <button class="quiz-start" onclick="startQuiz()">
+            Սկսել թեստը 🚀
+        </button>
+
+        <p id="quizResult"></p>
+    </div>
+</section>
+
+<section class="final-section">
+    <div>🌟</div>
+    <h2>Ապրե՛ս, փոքրիկ գիտնական</h2>
+    <p>
+        Հայոց լեզուն մեր հարստությունն է։
+        Սովորի՛ր, խաղա՛ և սիրի՛ր հայերենը։
+    </p>
+    <a href="#home" class="main-btn">Վերադառնալ սկզբին ↑</a>
+</section>
+
+<footer>
+    <p>🇦🇲 Ստեղծված է սիրով՝ հայոց այբուբենի փոքրիկ բարեկամների համար</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
